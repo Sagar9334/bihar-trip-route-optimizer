@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0%" y1="55%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0.45)"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="670" cy="95" r="62" fill="#fdba74" opacity="0.22"/>
+  <circle cx="670" cy="95" r="36" fill="#fdba74" opacity="0.7"/>
+  
+  <path d="M0 340 Q250 300 500 330 T800 315 L800 450 L0 450 Z" fill="#7f1d1d" opacity="0.62"/>
+  <g transform="translate(135, 175)">
+    <rect x="0" y="55" width="530" height="120" rx="8" fill="#b45309"/>
+    <rect x="35" y="92" width="58" height="83" rx="29" fill="#451a03"/>
+    <rect x="135" y="92" width="58" height="83" rx="29" fill="#451a03"/>
+    <rect x="235" y="92" width="58" height="83" rx="29" fill="#451a03"/>
+    <rect x="335" y="92" width="58" height="83" rx="29" fill="#451a03"/>
+    <rect x="435" y="92" width="58" height="83" rx="29" fill="#451a03"/>
+    <rect x="200" y="0" width="130" height="60" rx="6" fill="#d97706"/>
+  </g>
+
+  <rect width="800" height="450" fill="url(#fade)"/>
+</svg>

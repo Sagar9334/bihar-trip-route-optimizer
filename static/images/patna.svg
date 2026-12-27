@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0%" y1="55%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0.45)"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="670" cy="95" r="62" fill="#93c5fd" opacity="0.22"/>
+  <circle cx="670" cy="95" r="36" fill="#93c5fd" opacity="0.7"/>
+  
+  <path d="M0 330 Q200 302 400 330 T800 320 L800 450 L0 450 Z" fill="#0369a1" opacity="0.82"/>
+  <path d="M0 365 Q200 345 400 368 T800 358 L800 450 L0 450 Z" fill="#0284c7" opacity="0.72"/>
+  <g transform="translate(285, 125)">
+    <path d="M20 190 Q20 28 115 18 Q210 28 210 190 Z" fill="#f8fafc"/>
+    <path d="M26 148 Q115 118 204 148" fill="none" stroke="#94a3b8" stroke-width="5"/>
+    <path d="M36 106 Q115 80 194 106" fill="none" stroke="#94a3b8" stroke-width="5"/>
+    <rect x="10" y="186" width="210" height="16" rx="4" fill="#cbd5e1"/>
+  </g>
+
+  <rect width="800" height="450" fill="url(#fade)"/>
+</svg>

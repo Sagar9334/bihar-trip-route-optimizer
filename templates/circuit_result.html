@@ -1,162 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Circuit Detailed Itinerary | Explore Bihar</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body {
-            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 50%, #e2e8f0 100%);
-            color: #0f172a;
-            min-height: 100vh;
-            padding: 45px 20px;
-        }
-        .container { max-width: 920px; margin: 0 auto; }
-        .header { text-align: center; margin-bottom: 30px; }
-        .header h1 { font-size: 30px; color: #0f172a; font-weight: 800; letter-spacing: -0.5px; }
-        .header p { color: #64748b; font-size: 15px; margin-top: 5px; }
-        
-        .section-box {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 18px;
-            padding: 26px;
-            margin-bottom: 22px;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
-        }
-        .section-title {
-            font-size: 17px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 18px;
-            border-bottom: 1px solid #f1f5f9;
-            padding-bottom: 10px;
-        }
-
-        .leg-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 14px 18px;
-            border-radius: 12px;
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-        .leg-route { color: #0f172a; font-weight: 700; }
-        .leg-mode { color: #2563eb; font-size: 13px; font-weight: 600; margin-left: 6px; }
-        .leg-cost { color: #16a34a; font-weight: 800; font-size: 15px; }
-
-        .stop-table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 14px; }
-        .stop-table th { text-align: left; padding: 10px; color: #64748b; font-size: 12px; text-transform: uppercase; font-weight: 700; border-bottom: 1px solid #e2e8f0; }
-        .stop-table td { padding: 12px 10px; border-bottom: 1px solid #f1f5f9; color: #334155; }
-
-        .total-card {
-            background: #ffffff;
-            border: 1.5px solid #bbf7d0;
-            border-radius: 18px;
-            padding: 24px;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            text-align: center;
-            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.1);
-        }
-        .total-box h4 { font-size: 12px; color: #64748b; margin-bottom: 4px; text-transform: uppercase; font-weight: 700; }
-        .total-box div { font-size: 20px; font-weight: 700; color: #0f172a; }
-        .grand-total { font-size: 28px !important; color: #16a34a !important; font-weight: 800 !important; }
-
-        .nav-actions { text-align: center; margin-top: 35px; }
-        .btn-nav {
-            color: #64748b;
-            background: #ffffff;
-            text-decoration: none;
-            padding: 10px 24px;
-            border-radius: 20px;
-            border: 1px solid #cbd5e1;
-            font-size: 14px;
-            font-weight: 600;
-            transition: 0.2s;
-            margin: 0 6px;
-        }
-        .btn-nav:hover { background: #f1f5f9; color: #0f172a; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ circuit['name'] }} | Bihar TourGenie</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>{{ circuit.title }}</h1>
-            <p>Budget Tier: <strong>{{ budget }} Tier</strong> | Duration: <strong>{{ circuit.days }}</strong></p>
-        </div>
-
-        <!-- 1. SEQUENTIAL TRAVEL COST -->
-        <div class="section-box">
-            <div class="section-title">🚌 Step-by-Step Travel Route & Transit Cost</div>
-            {% for leg in legs %}
-            <div class="leg-item">
-                <div>
-                    <span class="leg-route">Leg {{ loop.index }}: {{ leg.from }} ➔ {{ leg.to }}</span>
-                    <span class="leg-mode">({{ leg.mode }})</span>
-                </div>
-                <div class="leg-cost">₹{{ leg.cost }}</div>
-            </div>
-            {% endfor %}
-        </div>
-
-        <!-- 2. HOTEL & FOOD COST BREAKDOWN -->
-        <div class="section-box">
-            <div class="section-title">🏨 Stay & Food Cost at Each Destination</div>
-            <table class="stop-table">
-                <thead>
-                    <tr>
-                        <th>Destination</th>
-                        <th>Food / Day</th>
-                        <th>Hotel Stay</th>
-                        <th>Total at Stop</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for stop in stops_breakdown %}
-                    <tr>
-                        <td><strong>📍 {{ stop.name }}</strong></td>
-                        <td>₹{{ stop.food_cost }}</td>
-                        <td>₹{{ stop.hotel_cost }}</td>
-                        <td style="color: #16a34a; font-weight: 700;">₹{{ stop.total_stop }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-
-        <!-- 3. GRAND TOTAL SUMMARY -->
-        <div class="total-card">
-            <div class="total-box">
-                <h4>Total Transit</h4>
-                <div>₹{{ total_travel_cost }}</div>
-            </div>
-            <div class="total-box">
-                <h4>Total Food</h4>
-                <div>₹{{ total_food_cost }}</div>
-            </div>
-            <div class="total-box">
-                <h4>Total Lodging</h4>
-                <div>₹{{ total_hotel_cost }}</div>
-            </div>
-            <div class="total-box">
-                <h4>Estimated Grand Total</h4>
-                <div class="grand-total">₹{{ grand_total }}</div>
-            </div>
-        </div>
-
-        <div class="nav-actions">
-            <a href="/circuits?source={{ source }}" class="btn-nav">← Back to Circuits</a>
-            <a href="/trips" class="btn-nav">All Destinations</a>
-        </div>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="{{ url_for('index') }}" class="brand">🌄 Bihar TourGenie</a>
+      <div class="nav-links">
+        <a href="{{ url_for('trips') }}" class="nav-pill">Popular Places</a>
+        <a href="{{ url_for('circuits') }}" class="nav-pill active">2–3 Day Packages</a>
+        <a href="{{ url_for('user_details') }}" class="nav-pill">Change City</a>
+      </div>
     </div>
+  </nav>
+
+  <div class="container-md">
+    <div class="result-card">
+      <div class="result-banner" style="height: 255px;">
+        <img src="{{ url_for('static', filename='images/' + circuit['photo_jpg']) }}"
+             onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/' + circuit['photo_svg']) }}';"
+             alt="{{ circuit['name'] }}">
+        <div class="result-banner-overlay">
+          <span class="media-duration" style="position:static; width:fit-content; margin-bottom:10px;">
+            📅 {{ circuit['duration'] }} • {{ budget_meta['title'] }}
+          </span>
+          <h1 class="result-banner-title">{{ circuit['name'] }}</h1>
+          <p>From {{ origin_district }}, {{ origin_state }} • Covering {{ stops | join(' ➔ ') }}</p>
+        </div>
+      </div>
+
+      <div class="result-body">
+        <!-- Quick Budget Switcher -->
+        <div class="tier-switcher">
+          <a href="{{ url_for('circuit_result', slug=circuit['slug'], budget='low') }}"
+             class="tier-tab {% if budget_level == 'low' %}active-low{% endif %}">
+            🎒 Low Budget
+          </a>
+          <a href="{{ url_for('circuit_result', slug=circuit['slug'], budget='medium') }}"
+             class="tier-tab {% if budget_level == 'medium' %}active-medium{% endif %}">
+            🏨 Medium Budget
+          </a>
+          <a href="{{ url_for('circuit_result', slug=circuit['slug'], budget='high') }}"
+             class="tier-tab {% if budget_level == 'high' %}active-high{% endif %}">
+            👑 High Budget
+          </a>
+        </div>
+
+        <!-- Day-by-Day Structured Plan -->
+        <div class="section-label">📅 Day-by-Day Travel Schedule</div>
+        <div class="day-list">
+          {% for item in itinerary %}
+          <div class="day-card">
+            <div class="day-header">
+              <span class="day-badge">{{ item['day'] }}</span>
+              <span class="day-title">{{ item['title'] }}</span>
+            </div>
+            <p class="day-places"><strong>Places to Visit:</strong> {{ item['places'] }}</p>
+            <div class="day-meta-row">
+              <span>🛏️ {{ item['stay'] }}</span>
+              <span>💡 Tip: {{ item['tip'] }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- How to Reach -->
+        <div class="section-label">🚆 How to Reach ({{ origin_district }} ➔ {{ stops[0] }})</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot start"></span>
+            <div class="timeline-place">Start: {{ origin_district }}, {{ origin_state }}</div>
+            <div class="timeline-meta">Starting point of your journey</div>
+          </div>
+          {% for step in entry_steps %}
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-place">
+              {{ step['place'] }}
+              <span class="fare-tag">₹{{ step['fare'] }}</span>
+            </div>
+            <div class="timeline-meta">{{ step['mode'] }}</div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Complete Cost Summary -->
+        <div class="section-label">💰 Complete {{ circuit['duration'] }} Cost Summary</div>
+        <div class="cost-box">
+          <div class="cost-row">
+            <span class="cost-label">🚆 Travel to Starting Point ({{ origin_district }} ➔ {{ stops[0] }})</span>
+            <span class="cost-val">₹{{ entry_fare }}</span>
+          </div>
+          <div class="cost-row">
+            <span class="cost-label">🚐 Sightseeing & Inter-City Travel ({{ budget_meta['subtitle'] }})</span>
+            <span class="cost-val">₹{{ local_circuit_fare }}</span>
+          </div>
+          <div class="cost-row">
+            <span class="cost-label">🍽️ Food & Dining ({{ circuit['days'] }} Days)</span>
+            <span class="cost-val">₹{{ total_food }}</span>
+          </div>
+          <div class="cost-row">
+            <span class="cost-label">🛏️ Hotel Stay ({{ circuit['nights'] }} Night{% if circuit['nights'] > 1 %}s{% endif %} • {{ budget_meta['stay_desc'] }})</span>
+            <span class="cost-val">₹{{ total_hotel }}</span>
+          </div>
+
+          <div class="total-banner {{ budget_level }}">
+            <span class="total-text">Total Package Estimate</span>
+            <span class="total-amount">₹{{ grand_total }}</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <a href="{{ url_for('circuits') }}" class="btn-outline">← All 2–3 Day Packages</a>
+          <a href="{{ url_for('trips') }}" class="btn-outline">Explore Single Places</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
