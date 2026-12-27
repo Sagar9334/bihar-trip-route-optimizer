@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}{{ place.name }} Route &amp; Budget — Bihar TourGenie{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section-header" style="margin-bottom:12px;">
+        <div>
+            <span class="section-kicker">{{ place.category }} &bull; {{ place.district }}</span>
+            <h1 class="section-title" style="font-size:32px;">{{ place.name }} Travel &amp; Budget Plan</h1>
+            <p class="section-subtitle">{{ place.tagline }}</p>
+        </div>
+        <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="{{ url_for('places') }}" class="btn btn-outline">&larr; All Places</a>
+            <button type="button" onclick="window.print()" class="btn btn-teal">Print Plan</button>
+        </div>
+    </div>
+
+    <!-- 1-Click Budget Tier Switcher -->
+    <div class="budget-switcher no-print">
+        {% for key in ['low', 'medium', 'high'] %}
+        <a href="{{ url_for('plan_place', slug=place.slug, budget=key) }}"
+           class="budget-tab {% if budget == key %}active{% endif %}">
+            <div class="budget-tab-title">{{ budget_labels[key].name }}</div>
+            <div class="budget-tab-desc">{{ budget_labels[key].desc }}</div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="summary-grid">
+        <!-- Left Column: Where is My Train Style Route Tracker + Local Cost Details -->
+        <div>
+            <section class="wimt-card">
+                <div class="wimt-header">
+                    <div>
+                        <span class="section-kicker" style="margin-bottom:2px;">Distance &amp; Transit Tracker</span>
+                        <h2 style="font-size:20px; color:var(--navy);">
+                            {{ current_user.district }} &rarr; {{ place.name }}
+                        </h2>
+                    </div>
+                    <div class="wimt-summary-badges">
+                        <span class="wimt-badge teal">{{ timeline.total_km }} km Total</span>
+                        <span class="wimt-badge">{{ timeline.total_time }}</span>
+                        <span class="wimt-badge gold">Fare: ₹{{ "{:,}".format(timeline.total_fare) }}</span>
+                    </div>
+                </div>
+
+                <div class="wimt-timeline">
+                    {% for st in timeline.stops %}
+                    <div class="wimt-row">
+                        <div class="wimt-km">
+                            {{ st.cum_km }} km
+                            {% if st.leg_km > 0 %}
+                            <small>+{{ st.leg_km }} km</small>
+                            {% else %}
+                            <small>Start</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="wimt-track">
+                            <div class="wimt-dot {% if st.is_start %}start{% elif st.is_end %}end{% endif %}"></div>
+                            {% if not loop.last %}
+                            <div class="wimt-line"></div>
+                            {% endif %}
+                        </div>
+
+                        <div class="wimt-station">
+                            <div class="wimt-station-name">{{ st.name }}</div>
+                            <div class="wimt-station-meta">
+                                {{ st.note }} &bull; <strong>{{ st.mode }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="wimt-leg-fare">
+                            {% if st.fare > 0 %}₹{{ "{:,}".format(st.fare) }}{% else %}—{% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- Local Sightseeing & Stay Breakdown -->
+            <section class="day-card" style="margin-top:22px;">
+                <div class="day-card-head">
+                    <div>
+                        <span class="day-pill">Destination Stay &amp; Sightseeing (1 Day)</span>
+                        <h3 style="font-size:20px; color:var(--navy);">{{ place.name }} Local Expenses ({{ budget_labels[budget].name }})</h3>
+                    </div>
+                    <div class="day-subtotal-box">
+                        <span>Per Day Local Cost</span>
+                        <strong>₹{{ "{:,}".format(local_day_total) }}</strong>
+                    </div>
+                </div>
+
+                <ul class="place-highlights" style="margin-top:4px;">
+                    {% for h in place.highlights %}
+                    <li>{{ h }}</li>
+                    {% endfor %}
+                </ul>
+
+                <div class="day-cost-grid">
+                    <div class="cost-cell">
+                        <div class="cost-cell-label">Hotel Stay (1 Night)</div>
+                        <div class="cost-cell-val">₹{{ "{:,}".format(rates.hotel) }}</div>
+                        <div class="cost-cell-sub">{{ "Budget Lodge" if budget=='low' else ("3-Star Hotel" if budget=='medium' else "4-Star / Resort") }}</div>
+                    </div>
+                    <div class="cost-cell">
+                        <div class="cost-cell-label">Food (3 Meals)</div>
+                        <div class="cost-cell-val">₹{{ "{:,}".format(rates.food) }}</div>
+                        <div class="cost-cell-sub">Breakfast, Lunch &amp; Dinner</div>
+                    </div>
+                    <div class="cost-cell">
+                        <div class="cost-cell-label">Local Sightseeing</div>
+                        <div class="cost-cell-val">₹{{ "{:,}".format(rates.local) }}</div>
+                        <div class="cost-cell-sub">{{ "Auto / E-Rickshaw" if budget=='low' else ("Reserved Cab" if budget=='medium' else "Private AC SUV") }}</div>
+                    </div>
+                    <div class="cost-cell">
+                        <div class="cost-cell-label">Entry Tickets</div>
+                        <div class="cost-cell-val">₹{{ "{:,}".format(rates.tickets) }}</div>
+                        <div class="cost-cell-sub">Monuments &amp; Parks</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column: Sticky Grand Total Card -->
+        <aside class="grand-card">
+            <h3>Estimated Trip Summary</h3>
+
+            <div class="grand-line">
+                <span>Selected Budget Tier</span>
+                <strong>{{ budget_labels[budget].name }}</strong>
+            </div>
+            <div class="grand-line">
+                <span>One-Way Distance</span>
+                <strong>{{ timeline.total_km }} km</strong>
+            </div>
+            <div class="grand-line">
+                <span>Arrival Travel Fare</span>
+                <strong>₹{{ "{:,}".format(timeline.total_fare) }}</strong>
+            </div>
+            <div class="grand-line">
+                <span>Hotel Stay (1 Night)</span>
+                <strong>₹{{ "{:,}".format(rates.hotel) }}</strong>
+            </div>
+            <div class="grand-line">
+                <span>Food, Local Travel &amp; Tickets</span>
+                <strong>₹{{ "{:,}".format(rates.food + rates.local + rates.tickets) }}</strong>
+            </div>
+
+            <div class="grand-total-box">
+                <div class="grand-total-row">
+                    <span style="font-size:13px; color:#CBD5E1;">One-Way + 1 Day Total</span>
+                    <span class="grand-amount">₹{{ "{:,}".format(one_way_grand) }}</span>
+                </div>
+                <div class="grand-total-row" style="padding-top:10px; border-top:1px solid rgba(255,255,255,0.12);">
+                    <span style="font-size:13px; color:#CBD5E1;">Round-Trip Total (With Return)</span>
+                    <span class="grand-round">₹{{ "{:,}".format(round_trip_grand) }}</span>
+                </div>
+            </div>
+
+            <a href="{{ url_for('packages') }}" class="btn btn-gold btn-full no-print" style="margin-top:18px;">
+                Upgrade to 2–3 Day Package &rarr;
+            </a>
+        </aside>
+    </div>
+</div>
+{% endblock %}

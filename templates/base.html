@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bihar TourGenie{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% if current_user and request.endpoint != 'login' %}
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="{{ url_for('welcome') }}" class="brand">
+                <div class="brand-mark">BT</div>
+                <div>
+                    <span class="brand-text">Bihar TourGenie</span>
+                    <span class="brand-sub">Official Travel &amp; Budget Planner</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="{{ url_for('welcome') }}" class="nav-link {% if request.endpoint == 'welcome' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('places') }}" class="nav-link {% if request.endpoint in ['places', 'plan_place'] %}active{% endif %}">Popular Places</a>
+                <a href="{{ url_for('packages') }}" class="nav-link {% if request.endpoint in ['packages', 'plan_package'] %}active{% endif %}">2–3 Day Packages</a>
+            </nav>
+
+            <a href="{{ url_for('login') }}" class="nav-user-pill" title="Change Traveller Details or Starting City">
+                <span>{{ current_user.name.split()[0] }}</span>
+                <span style="color:#64748B;">•</span>
+                <span style="color:#0D9488;">{{ current_user.district }}</span>
+            </a>
+        </div>
+    </header>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if current_user and request.endpoint != 'login' %}
+    <nav class="mobile-shortcut-bar" aria-label="Quick Shortcuts">
+        <div class="mobile-shortcut-inner">
+            <a href="{{ url_for('welcome') }}" class="shortcut-btn {% if request.endpoint == 'welcome' %}active{% endif %}">
+                <span class="shortcut-icon">🏛️</span>
+                <span>Home</span>
+            </a>
+            <a href="{{ url_for('places') }}" class="shortcut-btn {% if request.endpoint in ['places', 'plan_place'] %}active{% endif %}">
+                <span class="shortcut-icon">📍</span>
+                <span>Places</span>
+            </a>
+            <a href="{{ url_for('packages') }}" class="shortcut-btn {% if request.endpoint in ['packages', 'plan_package'] %}active{% endif %}">
+                <span class="shortcut-icon">🎒</span>
+                <span>Packages</span>
+            </a>
+            <a href="{{ url_for('login') }}" class="shortcut-btn">
+                <span class="shortcut-icon">👤</span>
+                <span>Profile</span>
+            </a>
+        </div>
+    </nav>
+    {% endif %}
+</body>
+</html>

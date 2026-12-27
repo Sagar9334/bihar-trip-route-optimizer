@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Traveller Check-In — Bihar TourGenie{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-grid">
+        <div class="login-side">
+            <div>
+                <span class="login-badge">Bihar TourGenie</span>
+                <h1>Plan Your Journey Across Bihar With Real Fares &amp; Distances</h1>
+                <p>Enter your starting location to get station-to-station kilometre tracking, realistic Indian rail &amp; road fares, and complete day-by-day tour budgets.</p>
+
+                <ul class="login-feature-list">
+                    <li>
+                        <span class="login-check">✓</span>
+                        <span>Exact KM route tracking from any Indian district to Bihar</span>
+                    </li>
+                    <li>
+                        <span class="login-check">✓</span>
+                        <span>Separate Low, Medium &amp; High budget calculations</span>
+                    </li>
+                    <li>
+                        <span class="login-check">✓</span>
+                        <span>Full Day 1, Day 2 &amp; Day 3 travel, hotel &amp; food breakdown</span>
+                    </li>
+                    <li>
+                        <span class="login-check">✓</span>
+                        <span>Explore Bihar's heritage stories, famous food &amp; culture</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div style="margin-top:32px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.14); font-size:13px; color:#94A3B8;">
+                Trusted smart travel planner covering all 38 districts of Bihar &amp; all Indian states.
+            </div>
+        </div>
+
+        <div class="login-form-panel">
+            <h2>Traveller Check-In</h2>
+            <p class="form-sub">Fill in your details below to unlock your personalised Bihar travel guide.</p>
+
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="form-group">
+                    <label class="form-label" for="name">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-control"
+                           placeholder="Enter your full name"
+                           value="{{ current_user.name if current_user else '' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">Mobile Number</label>
+                    <div class="phone-input-wrap">
+                        <span class="phone-prefix">+91</span>
+                        <input type="tel" id="phone" name="phone" class="form-control"
+                               placeholder="10-digit mobile number"
+                               pattern="[0-9]{10}" maxlength="10"
+                               value="{{ current_user.phone if current_user else '' }}" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="state">Your State</label>
+                        <select id="state" name="state" class="form-control" required>
+                            <option value="">Select State</option>
+                            {% for st in states_list %}
+                            <option value="{{ st }}" {% if current_user and current_user.state == st %}selected{% endif %}>{{ st }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="district">Your District / City</label>
+                        <select id="district" name="district" class="form-control" required>
+                            <option value="">Select State First</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="custom_district">Other City / Town <span style="font-weight:500; color:#64748B;">(Optional — if not listed above)</span></label>
+                    <input type="text" id="custom_district" name="custom_district" class="form-control"
+                           placeholder="Type your city name if not in list">
+                </div>
+
+                <button type="submit" class="btn btn-gold btn-lg btn-full" style="margin-top:8px;">
+                    Enter Bihar TourGenie &rarr;
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+const statesData = {{ states_districts | tojson }};
+const stateSelect = document.getElementById("state");
+const districtSelect = document.getElementById("district");
+const savedDistrict = {{ (current_user.district if current_user else '') | tojson }};
+
+function populateDistricts(selectedState) {
+    districtSelect.innerHTML = "";
+    const list = statesData[selectedState] || [];
+    if (list.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Select State First";
+        districtSelect.appendChild(opt);
+        return;
+    }
+    list.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        if (d === savedDistrict) opt.selected = true;
+        districtSelect.appendChild(opt);
+    });
+}
+
+stateSelect.addEventListener("change", () => populateDistricts(stateSelect.value));
+if (stateSelect.value) {
+    populateDistricts(stateSelect.value);
+}
+</script>
+{% endblock %}

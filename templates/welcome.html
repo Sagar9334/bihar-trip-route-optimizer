@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Welcome to Our Bihar — Bihar TourGenie{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Banner -->
+    <section class="welcome-hero">
+        <span class="hero-tag">Discover Incredible Bihar</span>
+        <h1>Welcome to Our Bihar</h1>
+        <p>From the world's first residential university at Nalanda and the sacred Bodhi Tree in Bodh Gaya to timeless flavours, GI-tagged handicrafts, and serene hills—explore the rich soul of Bihar before planning your journey.</p>
+    </section>
+
+    <!-- Logged-In Traveller Details Strip -->
+    <section class="profile-strip" aria-label="Traveller Information">
+        <div>
+            <div class="profile-item-label">Traveller Name</div>
+            <div class="profile-item-value">{{ current_user.name }}</div>
+        </div>
+        <div>
+            <div class="profile-item-label">Mobile Number</div>
+            <div class="profile-item-value">+91 {{ current_user.phone }}</div>
+        </div>
+        <div>
+            <div class="profile-item-label">Home State</div>
+            <div class="profile-item-value">{{ current_user.state }}</div>
+        </div>
+        <div>
+            <div class="profile-item-label">District / Starting City</div>
+            <div class="profile-item-value" style="color:#0D9488;">{{ current_user.district }}</div>
+        </div>
+        <div>
+            <a href="{{ url_for('login') }}" class="btn btn-outline" style="padding:9px 14px; font-size:13px;">Edit Details</a>
+        </div>
+    </section>
+
+    <!-- Section 1: History & Stories of Bihar -->
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <span class="section-kicker">Heritage &amp; Timeless Legacy</span>
+                <h2 class="section-title">History &amp; Stories of Bihar's Iconic Places</h2>
+                <p class="section-subtitle">Every district in Bihar holds chapters that shaped ancient India and world civilization.</p>
+            </div>
+        </div>
+
+        <div class="card-grid-3">
+            {% for item in stories %}
+            <article class="info-card">
+                <span class="card-meta-tag">{{ item.era }}</span>
+                <h3>{{ item.place }}</h3>
+                <p>{{ item.story }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Section 2: Famous Food of Bihar -->
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <span class="section-kicker">Authentic Culinary Flavours</span>
+                <h2 class="section-title">Famous Food of Bihar</h2>
+                <p class="section-subtitle">Traditional dishes and GI-tagged sweets you must taste during your visit.</p>
+            </div>
+        </div>
+
+        <div class="card-grid-3">
+            {% for food in foods %}
+            <article class="info-card">
+                <span class="card-meta-tag teal">{{ food.origin }}</span>
+                <h3>{{ food.name }}</h3>
+                <p>{{ food.desc }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Section 3: Famous Art, Festivals & Pride of Bihar -->
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <span class="section-kicker">Culture, Crafts &amp; Global Recognition</span>
+                <h2 class="section-title">What Bihar Is Famous For</h2>
+                <p class="section-subtitle">Art forms, vibrant festivals, and world-renowned geographical indications.</p>
+            </div>
+        </div>
+
+        <div class="card-grid-3">
+            {% for c in cultures %}
+            <article class="info-card">
+                <span class="card-meta-tag navy">{{ c.tag }}</span>
+                <h3>{{ c.title }}</h3>
+                <p>{{ c.desc }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Bottom Primary CTA Button: Visit Popular Places -->
+    <section class="cta-banner">
+        <div>
+            <h2>Ready to Explore Bihar's Top Destinations?</h2>
+            <p>View real distances from <strong>{{ current_user.district }}</strong>, station-by-station routes, and complete travel budgets.</p>
+        </div>
+        <a href="{{ url_for('places') }}" class="btn btn-gold btn-lg">
+            Visit Popular Places &rarr;
+        </a>
+    </section>
+</div>
+{% endblock %}

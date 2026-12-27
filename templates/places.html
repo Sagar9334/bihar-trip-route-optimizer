@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Popular Places in Bihar — Bihar TourGenie{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section-header" style="margin-bottom:20px;">
+        <div>
+            <span class="section-kicker">Destinations from {{ current_user.district }}, {{ current_user.state }}</span>
+            <h1 class="section-title" style="font-size:32px;">Popular Places to Visit in Bihar</h1>
+            <p class="section-subtitle">Choose any destination to view exact KM distance, route stops, and Low / Medium / High travel budgets.</p>
+        </div>
+        <a href="{{ url_for('packages') }}" class="btn btn-outline">View 2–3 Day Packages &rarr;</a>
+    </div>
+
+    <!-- Working Category Filters & Search -->
+    <div class="filter-bar">
+        <div class="filter-pills" id="categoryPills">
+            <button type="button" class="filter-pill active" data-cat="All">All Places (10)</button>
+            <button type="button" class="filter-pill" data-cat="Spiritual">Spiritual</button>
+            <button type="button" class="filter-pill" data-cat="Heritage">Heritage</button>
+            <button type="button" class="filter-pill" data-cat="Nature & Wildlife">Nature &amp; Wildlife</button>
+            <button type="button" class="filter-pill" data-cat="Weekend">Weekend</button>
+        </div>
+        <input type="text" id="placeSearch" class="search-box" placeholder="Search city or landmark...">
+    </div>
+
+    <!-- Clean Typographic Destination Cards (No Cartoon Graphics) -->
+    <div class="card-grid-3" id="placesGrid">
+        {% for p in places %}
+        <article class="place-card" style="border-top-color: {{ p.accent }};"
+                 data-category="{{ p.category }}"
+                 data-search="{{ (p.name + ' ' + p.district + ' ' + p.tagline + ' ' + ' '.join(p.highlights)) | lower }}">
+            <div>
+                <div class="place-top-row">
+                    <span class="card-meta-tag navy" style="margin-bottom:0;">{{ p.category }}</span>
+                    <span class="km-chip">
+                        {% if p.km_from_user == 0 %}Your City{% else %}~{{ p.km_from_user }} km{% endif %}
+                    </span>
+                </div>
+
+                <h2 style="font-size:21px; color:var(--navy); margin-top:8px;">{{ p.name }}</h2>
+                <div style="font-size:12px; font-weight:600; color:var(--text-subtle); margin-bottom:8px;">
+                    {{ p.district }} &bull; Ideal: {{ p.ideal_days }} &bull; Best: {{ p.best_time }}
+                </div>
+                <p style="font-size:14px; color:var(--text-muted);">{{ p.tagline }}</p>
+
+                <ul class="place-highlights">
+                    {% for h in p.highlights[:3] %}
+                    <li>{{ h }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="place-footer">
+                <div>
+                    <span class="price-from-label">Daily Stay &amp; Food From</span>
+                    <span class="price-from-val">₹{{ "{:,}".format(p.starting_daily) }}/day</span>
+                </div>
+                <a href="{{ url_for('plan_place', slug=p.slug, budget='medium') }}" class="btn btn-primary" style="padding:10px 16px;">
+                    Plan Trip &rarr;
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    <!-- Bottom CTA Button to 2-3 Day Packages -->
+    <section class="cta-banner">
+        <div>
+            <h2>Want a Complete 2–3 Day Guided Itinerary?</h2>
+            <p>Explore curated multi-day tour packages with full Day 1, Day 2 &amp; Day 3 travel, hotel, food and ticket costs.</p>
+        </div>
+        <a href="{{ url_for('packages') }}" class="btn btn-gold btn-lg">
+            2–3 Day Tour Packages &rarr;
+        </a>
+    </section>
+</div>
+
+<script>
+const pills = document.querySelectorAll(".filter-pill");
+const searchInput = document.getElementById("placeSearch");
+const cards = document.querySelectorAll(".place-card");
+let currentCat = "All";
+
+function filterCards() {
+    const q = searchInput.value.trim().toLowerCase();
+    cards.forEach(card => {
+        const cat = card.getAttribute("data-category");
+        const txt = card.getAttribute("data-search");
+        const matchCat = (currentCat === "All" || cat === currentCat);
+        const matchTxt = (!q || txt.includes(q));
+        card.style.display = (matchCat && matchTxt) ? "flex" : "none";
+    });
+}
+
+pills.forEach(pill => {
+    pill.addEventListener("click", () => {
+        pills.forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentCat = pill.getAttribute("data-cat");
+        filterCards();
+    });
+});
+searchInput.addEventListener("input", filterCards);
+</script>
+{% endblock %}

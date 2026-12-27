@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}2–3 Day Tour Packages — Bihar TourGenie{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section-header" style="margin-bottom:28px;">
+        <div>
+            <span class="section-kicker">Curated Multi-Day Trips</span>
+            <h1 class="section-title" style="font-size:32px;">2–3 Day Tour Packages</h1>
+            <p class="section-subtitle">Every package includes station-to-station KM tracking from <strong>{{ current_user.district }}</strong> plus complete Day 1, Day 2 &amp; Day 3 travel, hotel, food, and ticket breakdowns.</p>
+        </div>
+        <a href="{{ url_for('places') }}" class="btn btn-outline">&larr; Back to Popular Places</a>
+    </div>
+
+    <div class="card-grid-2">
+        {% for pkg in packages %}
+        <article class="package-card">
+            <div class="pkg-photo-wrap" style="background: {{ pkg.fallback_gradient }};">
+                {% if pkg.has_photo %}
+                <img src="{{ url_for('static', filename='images/' + pkg.image) }}" alt="{{ pkg.title }}">
+                {% endif %}
+                <div class="pkg-photo-overlay">
+                    <span class="pkg-duration-pill">{{ pkg.duration }}</span>
+                    <h2 class="pkg-photo-title">{{ pkg.title }}</h2>
+                </div>
+            </div>
+
+            <div class="pkg-body">
+                <p style="font-size:14px; color:var(--text-muted);">{{ pkg.subtitle }}</p>
+
+                <div>
+                    <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--text-subtle); margin-bottom:8px;">
+                        Destinations Covered ({{ pkg.internal_km }} km local tour)
+                    </div>
+                    <div class="pkg-stops-row">
+                        {% for stop in pkg.stops_summary %}
+                        <span class="stop-chip">{{ stop }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="pkg-meta-row">
+                    <div>
+                        <span class="price-from-label">Package Starts From (All Days)</span>
+                        <span class="price-from-val" style="font-size:20px;">₹{{ "{:,}".format(pkg.starting_cost) }}</span>
+                        <span style="font-size:12px; color:var(--text-subtle);">/ person</span>
+                    </div>
+                    <a href="{{ url_for('plan_package', slug=pkg.slug, budget='medium') }}" class="btn btn-gold">
+                        View Full Plan &rarr;
+                    </a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

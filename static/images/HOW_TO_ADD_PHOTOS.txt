@@ -1,0 +1,7 @@
+Save the 5 original photographs inside this folder (static/images/) with these exact filenames:
+
+1. pkg_buddhist.jpg   -> Mahabodhi Temple (Bodh Gaya, Rajgir, Nalanda & Pawapuri 3-Day Tour)
+2. pkg_wildlife.jpg   -> Royal Bengal Tiger (Valmiki Tiger Reserve 2-Day Wildlife Escape)
+3. pkg_waterfalls.jpg -> Kaimur Hills Waterfall (Sasaram & Kaimur Waterfalls 2-Day Getaway)
+4. pkg_spiritual.jpg  -> Grand Historic Temple (Vaishali & Sitamarhi 3-Day Sacred Tour)
+5. pkg_weekend.jpg    -> Rajgir Glass Bridge (Patna, Rajgir & Nalanda 2-Day Weekend Tour)
